@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Biologie — Genetica &amp; Mutaties</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#0e1117; --surface:#161b25; --surface2:#1d2333;
+  --border:#252f42; --border-l:#2e3a50;
+  --text:#dde3ee; --dim:#9baabb; --faint:#5a6a80;
+  --blue:#4f8ef5; --blue-d:rgba(79,142,245,.12); --blue-b:rgba(79,142,245,.25);
+  --teal:#2dd4bf; --teal-d:rgba(45,212,191,.1); --teal-b:rgba(45,212,191,.22);
+  --amber:#f5a623; --amber-d:rgba(245,166,35,.1); --amber-b:rgba(245,166,35,.22);
+  --purple:#b48ef7; --purple-d:rgba(180,142,247,.1); --purple-b:rgba(180,142,247,.22);
+  --green:#4ade80; --green-d:rgba(74,222,128,.1); --green-b:rgba(74,222,128,.3);
+  --red:#f87171; --red-d:rgba(248,113,113,.1); --red-b:rgba(248,113,113,.3);
+  --pink:#f472b6; --pink-d:rgba(244,114,182,.1); --pink-b:rgba(244,114,182,.25);
+  --nav-h:52px;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;-webkit-overflow-scrolling:touch}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;font-size:15px;line-height:1.65}
+
+/* Header */
+.hdr{padding:28px 20px 22px;border-bottom:1px solid var(--border);
+  background:linear-gradient(180deg,rgba(79,142,245,.06) 0%,transparent 100%)}
+.hdr h1{font-size:clamp(1.35rem,4.5vw,1.9rem);font-weight:700;letter-spacing:-.4px;margin-bottom:4px}
+.hdr p{color:var(--dim);font-size:.83rem}
+.meta-row{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.chip{display:inline-flex;align-items:center;gap:5px;background:var(--surface2);
+  border:1px solid var(--border);border-radius:6px;padding:4px 10px;font-size:.76rem;color:var(--dim)}
+
+/* Top nav */
+#top-nav{position:sticky;top:0;z-index:100;background:rgba(14,17,23,.96);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+.tabs{display:flex;overflow-x:auto;scrollbar-width:none;padding:0 4px}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex-shrink:0;display:inline-flex;align-items:center;gap:5px;padding:0 14px;
+  height:var(--nav-h);border:none;background:transparent;color:var(--faint);cursor:pointer;
+  font-family:'Inter',sans-serif;font-size:.78rem;font-weight:500;
+  border-bottom:2px solid transparent;transition:color .15s,border-color .15s;white-space:nowrap}
+.tab svg{width:13px;height:13px;stroke:currentColor;flex-shrink:0}
+.tab.active{color:var(--blue);border-bottom-color:var(--blue)}
+.tab:active{background:var(--surface)}
+
+/* Content */
+.content{max-width:820px;margin:0 auto;
+  padding:22px 16px max(90px,calc(72px + env(safe-area-inset-bottom)))}
+.panel{display:none}.panel.active{display:block}
+
+/* Chapter header */
+.ch-hdr{margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--border)}
+.ch-hdr h2{font-size:1.1rem;font-weight:700;letter-spacing:-.2px;display:flex;align-items:center;gap:8px}
+.ch-ic{width:28px;height:28px;border-radius:7px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ch-ic svg{width:14px;height:14px}
+.ch-hdr p{color:var(--dim);font-size:.83rem;margin-top:5px;padding-left:36px}
+
+/* Cards */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;
+  padding:18px 20px;margin-bottom:14px}
+.card-hd{display:flex;align-items:flex-start;gap:10px;margin-bottom:13px}
+.c-ic{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;
+  justify-content:center;flex-shrink:0;margin-top:1px}
+.c-ic svg{width:14px;height:14px}
+.c-title{font-size:.92rem;font-weight:600;color:var(--text);line-height:1.3}
+.c-sub{font-size:.75rem;color:var(--faint);margin-top:2px}
+
+/* Icon color variants */
+.ic-blue .c-ic{background:var(--blue-d);border:1px solid var(--blue-b)}
+.ic-blue .c-ic svg{stroke:var(--blue)}
+.ic-teal .c-ic{background:var(--teal-d);border:1px solid var(--teal-b)}
+.ic-teal .c-ic svg{stroke:var(--teal)}
+.ic-amber .c-ic{background:var(--amber-d);border:1px solid var(--amber-b)}
+.ic-amber .c-ic svg{stroke:var(--amber)}
+.ic-purple .c-ic{background:var(--purple-d);border:1px solid var(--purple-b)}
+.ic-purple .c-ic svg{stroke:var(--purple)}
+.ic-pink .c-ic{background:var(--pink-d);border:1px solid var(--pink-b)}
+.ic-pink .c-ic svg{stroke:var(--pink)}
+
+/* Formula / code box */
+.formula{background:var(--surface2);border:1px solid var(--border);border-radius:8px;
+  padding:12px 16px;margin:10px 0;font-family:'JetBrains Mono',monospace;font-size:.84rem;
+  color:var(--teal);line-height:1.9;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.f-label{font-family:'Inter',sans-serif;font-size:.67rem;font-weight:600;
+  letter-spacing:1.2px;text-transform:uppercase;color:var(--faint);margin-bottom:6px}
+
+/* Info boxes */
+.box{border-left:2px solid;border-radius:0 8px 8px 0;padding:11px 14px;margin:10px 0;font-size:.87rem;line-height:1.75}
+.b-lbl{font-size:.66rem;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:5px}
+.b-blue{background:var(--blue-d);border-color:var(--blue)}.b-blue .b-lbl{color:var(--blue)}
+.b-teal{background:var(--teal-d);border-color:var(--teal)}.b-teal .b-lbl{color:var(--teal)}
+.b-amber{background:var(--amber-d);border-color:var(--amber)}.b-amber .b-lbl{color:var(--amber)}
+.b-purple{background:var(--purple-d);border-color:var(--purple)}.b-purple .b-lbl{color:var(--purple)}
+.b-pink{background:var(--pink-d);border-color:var(--pink)}.b-pink .b-lbl{color:var(--pink)}
+.b-green{background:var(--green-d);border-color:var(--green)}.b-green .b-lbl{color:var(--green)}
+.b-red{background:var(--red-d);border-color:var(--red)}.b-red .b-lbl{color:var(--red)}
+
+/* Example */
+.eg{background:var(--surface2);border:1px solid var(--border);border-radius:8px;
+  padding:11px 14px;margin:10px 0;font-size:.87rem;line-height:1.75}
+.eg-lbl{font-size:.67rem;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;color:var(--faint);margin-bottom:5px}
+.hl{color:var(--amber);font-weight:600}
+.hl-b{color:var(--blue);font-weight:600}
+.hl-t{color:var(--teal);font-weight:600}
+.hl-g{color:var(--green);font-weight:600}
+.hl-p{color:var(--purple);font-weight:600}
+.hl-r{color:var(--red);font-weight:600}
+
+/* Table */
+.tbl-w{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:10px 0;border-radius:8px}
+table{width:100%;border-collapse:collapse;font-size:.83rem;min-width:340px}
+th{background:var(--surface2);color:var(--dim);padding:8px 12px;text-align:left;
+  font-weight:600;border-bottom:1px solid var(--border);letter-spacing:.2px}
+th:first-child{border-radius:8px 0 0 0}th:last-child{border-radius:0 8px 0 0}
+td{padding:8px 12px;border-bottom:1px solid var(--border);vertical-align:top;line-height:1.55;color:var(--dim)}
+td strong{color:var(--text)}tr:last-child td{border-bottom:none}
+tr:nth-child(even) td{background:rgba(255,255,255,.02)}
+
+/* Steps */
+.steps{list-style:none;counter-reset:st;margin:10px 0}
+.steps li{counter-increment:st;display:flex;gap:11px;align-items:flex-start;
+  margin-bottom:8px;padding:10px 13px;background:var(--surface2);border-radius:8px}
+.steps li::before{content:counter(st);min-width:22px;height:22px;background:var(--blue);
+  border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;
+  font-size:.72rem;font-weight:700;flex-shrink:0;margin-top:1px}
+.steps li span{font-size:.87rem;line-height:1.65;color:var(--dim)}
+.steps li span strong{color:var(--text)}
+
+/* Sep */
+.sep{border:none;border-top:1px solid var(--border);margin:16px 0}
+
+/* ════ EXERCISES ════ */
+.ex-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;
+  padding:18px 20px;margin-bottom:14px}
+.ex-hd{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.ex-badge{width:24px;height:24px;border-radius:6px;background:var(--blue);
+  display:flex;align-items:center;justify-content:center;
+  font-size:.72rem;font-weight:700;color:#fff;flex-shrink:0}
+.ex-title{font-size:.9rem;font-weight:600;color:var(--text)}
+.ex-body{font-size:.88rem;color:var(--dim);line-height:1.7;margin-bottom:12px}
+.ex-body strong{color:var(--text)}
+
+/* Hint */
+.hint-btn{display:inline-flex;align-items:center;gap:5px;background:transparent;
+  border:1px solid var(--border);border-radius:6px;color:var(--faint);cursor:pointer;
+  font-family:'Inter',sans-serif;font-size:.78rem;font-weight:500;
+  padding:5px 10px;margin-bottom:10px;transition:all .15s}
+.hint-btn svg{width:12px;height:12px;stroke:currentColor}
+.hint-btn:active{background:var(--surface2)}
+.hint-box{background:var(--amber-d);border:1px solid var(--amber-b);border-radius:8px;
+  padding:10px 13px;font-size:.84rem;color:#fde68a;line-height:1.7;display:none;margin-bottom:10px}
+.hint-box.open{display:block}
+
+/* MC */
+.mc-list{display:flex;flex-direction:column;gap:7px;margin-bottom:12px}
+.mc-btn{background:var(--surface2);border:1px solid var(--border-l);border-radius:9px;
+  padding:11px 14px;color:var(--text);cursor:pointer;text-align:left;
+  font-family:'Inter',sans-serif;font-size:.87rem;line-height:1.5;
+  display:flex;align-items:flex-start;gap:10px;min-height:44px;transition:border-color .15s}
+.mc-btn:active{background:var(--surface)}
+.mc-ltr{min-width:22px;height:22px;border-radius:5px;background:var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-size:.72rem;font-weight:700;flex-shrink:0;margin-top:1px;transition:background .15s}
+.mc-btn.ans-c{border-color:var(--green-b);background:var(--green-d)}
+.mc-btn.ans-c .mc-ltr{background:var(--green);color:#000}
+.mc-btn.ans-w{border-color:var(--red-b);background:var(--red-d)}
+.mc-btn.ans-w .mc-ltr{background:var(--red);color:#fff}
+.mc-btn.ans-rv{border-color:var(--green-b);background:var(--green-d);opacity:.55}
+.mc-btn.ans-rv .mc-ltr{background:var(--green);color:#000}
+.mc-btn:disabled{pointer-events:none}
+
+/* Fill-in */
+.fill-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  margin-bottom:12px;font-size:.88rem;color:var(--dim)}
+.fill-row strong{color:var(--text)}
+.fi{background:var(--surface2);border:1.5px solid var(--border-l);border-radius:7px;
+  color:var(--text);font-family:'JetBrains Mono',monospace;font-size:16px;
+  padding:7px 11px;width:120px;outline:none;transition:border-color .15s;-webkit-appearance:none}
+.fi:focus{border-color:var(--blue)}
+.fi.ok{border-color:var(--green);background:var(--green-d);color:var(--green)}
+.fi.bad{border-color:var(--red);background:var(--red-d);color:var(--red)}
+
+/* Feedback */
+.fb{padding:10px 13px;border-radius:8px;font-size:.84rem;line-height:1.65;display:none;margin-top:8px}
+.fb.open{display:block}
+.fb.ok{background:var(--green-d);border:1px solid var(--green-b);color:#86efac}
+.fb.err{background:var(--red-d);border:1px solid var(--red-b);color:#fca5a5}
+
+/* Buttons */
+.btn-row{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.btn{display:inline-flex;align-items:center;gap:5px;border:none;border-radius:8px;
+  padding:9px 18px;cursor:pointer;font-family:'Inter',sans-serif;
+  font-size:.82rem;font-weight:600;min-height:40px;transition:opacity .15s}
+.btn svg{width:13px;height:13px;stroke:currentColor}
+.btn-c{background:var(--blue);color:#fff}.btn-c:active{opacity:.8}
+.btn-r{background:transparent;border:1px solid var(--border);color:var(--faint)}.btn-r:active{background:var(--surface2)}
+
+/* ════ SCORE BOARD ════ */
+.score-board{text-align:center;padding:22px;background:var(--surface2);border-radius:12px;
+  border:1px solid var(--border);margin-top:14px;display:none}
+.score-board.open{display:block}
+.score-big{font-size:2.5rem;font-weight:800;color:var(--blue)}
+.score-msg{color:var(--dim);font-size:.88rem;margin-top:6px}
+.prog-wrap{background:var(--border);border-radius:99px;height:4px;margin:6px 0 14px;overflow:hidden}
+.prog-bar{height:100%;background:var(--blue);border-radius:99px;transition:width .4s;width:0%}
+
+/* ════ BOTTOM NAV ════ */
+#bot-nav{display:none;position:fixed;bottom:0;left:0;right:0;
+  background:rgba(14,17,23,.97);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border-top:1px solid var(--border);
+  padding:6px 2px max(6px,env(safe-area-inset-bottom));
+  z-index:200;justify-content:space-around;align-items:center}
+.bn{background:transparent;border:none;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;gap:3px;
+  padding:4px 6px;border-radius:8px;min-width:36px;position:relative}
+.bn svg{width:18px;height:18px;stroke:var(--faint);transition:stroke .15s}
+.bn span{font-size:.55rem;font-family:'Inter',sans-serif;font-weight:500;color:var(--faint);transition:color .15s}
+.bn.active svg,.bn.active span{stroke:var(--blue);color:var(--blue)}
+.bn::after{content:'';position:absolute;bottom:0;left:50%;transform:translateX(-50%);
+  width:0;height:2px;background:var(--blue);border-radius:2px;transition:width .15s}
+.bn.active::after{width:18px}
+.bn:active{background:var(--surface)}
+
+@media(max-width:600px){
+  #bot-nav{display:flex}
+  #top-nav{display:none}
+  .content{padding-left:12px;padding-right:12px}
+  .card,.ex-card{padding:15px 14px}
+  .formula{font-size:.81rem}
+}
+@media(max-width:380px){.bn{padding:4px 3px;min-width:28px}.bn span{font-size:.5rem}}
+
+p{line-height:1.7;margin-bottom:6px;font-size:.88rem;color:var(--dim)}
+p strong{color:var(--text)}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <h1>Biologie — Genetica &amp; Mutaties</h1>
+  <p>Wetten van Mendel &middot; Mutatieleer &middot; Examen Juni 2025</p>
+  <div class="meta-row">
+    <span class="chip"><svg-cal></svg-cal> Examen Juni 2025</span>
+    <span class="chip"><svg-book></svg-book> H15.3 &middot; H15.4 &middot; H18.3 &middot; H20&ndash;20.5</span>
+  </div>
+</header>
+
+<div id="top-nav">
+  <div class="tabs">
+    <button class="tab active" onclick="nav('mendel',0)"><svg-dna></svg-dna> Wetten Mendel</button>
+    <button class="tab" onclick="nav('mutaties',1)"><svg-zap></svg-zap> Mutaties</button>
+    <button class="tab" onclick="nav('test',2)"><svg-clip></svg-clip> Testexamen</button>
+  </div>
+</div>
+
+<div class="content">
+
+<!-- ══════════════════════════════════════
+     WETTEN VAN MENDEL
+══════════════════════════════════════ -->
+<div id="panel-mendel" class="panel active">
+
+  <div class="ch-hdr">
+    <h2>
+      <span class="ch-ic" style="background:var(--teal-d);border:1px solid var(--teal-b)">
+        <svg-dna2 style="stroke:var(--teal)"></svg-dna2>
+      </span>
+      De drie wetten van Mendel
+    </h2>
+    <p>De basiswetten die de overerving van eigenschappen beschrijven. §15.3, §15.4 en §18.3.</p>
+  </div>
+
+  <!-- Eerste wet §15.3 -->
+  <div class="card ic-teal">
+    <div class="card-hd">
+      <div class="c-ic"><svg-one></svg-one></div>
+      <div>
+        <div class="c-title">§15.3 &mdash; Eerste wet van Mendel</div>
+        <div class="c-sub">Wet van uniformiteit / dominantie</div>
+      </div>
+    </div>
+
+    <div class="box b-teal">
+      <div class="b-lbl">De wet (letterlijk kennen)</div>
+      Als twee raszuivere (homozygote) individuen met verschillende eigenschappen worden gekruist, zijn alle nakomelingen van de F1-generatie <strong>uniform</strong> &mdash; ze zien er allemaal hetzelfde uit.
+    </div>
+
+    <p><strong>Wat betekent dit in de praktijk?</strong></p>
+    <p>Als je een raszuiver rood exemplaar (AA) kruist met een raszuiver wit exemplaar (aa), zijn alle kinderen (F1) heterozygoot (Aa) en zien ze er allemaal <strong>rood</strong> uit &mdash; het dominante kenmerk wint altijd.</p>
+
+    <div class="formula">
+      <div class="f-label">Kruising P-generatie (ouders)</div>
+      Ouder 1: AA (raszuiver dominant)
+      Ouder 2: aa (raszuiver recessief)
+
+      Gameten ouder 1: A, A
+      Gameten ouder 2: a, a
+
+      F1-generatie: Aa, Aa, Aa, Aa  →  allemaal Aa
+    </div>
+
+    <div class="eg">
+      <div class="eg-lbl">Punnetvierkant P × P</div>
+      <div class="tbl-w"><table>
+        <tr><th></th><th>A</th><th>A</th></tr>
+        <tr><td><strong>a</strong></td><td>Aa</td><td>Aa</td></tr>
+        <tr><td><strong>a</strong></td><td>Aa</td><td>Aa</td></tr>
+      </table></div>
+      Genotype F1: 100% Aa &nbsp;&middot;&nbsp; Fenotype F1: 100% dominant (rood)
+    </div>
+
+    <div class="box b-amber">
+      <div class="b-lbl">Conclusie eerste wet</div>
+      <strong>Genotypisch:</strong> alle F1 zijn heterozygoot (Aa)<br>
+      <strong>Fenotypisch:</strong> alle F1 tonen het dominante kenmerk<br>
+      &rarr; Uniformiteit van de F1-generatie
+    </div>
+  </div>
+
+  <hr class="sep">
+
+  <!-- Tweede wet §15.4 -->
+  <div class="card ic-blue">
+    <div class="card-hd">
+      <div class="c-ic"><svg-two></svg-two></div>
+      <div>
+        <div class="c-title">§15.4 &mdash; Tweede wet van Mendel</div>
+        <div class="c-sub">Wet van splitsing / segregatie</div>
+      </div>
+    </div>
+
+    <div class="box b-blue">
+      <div class="b-lbl">De wet (letterlijk kennen)</div>
+      Bij de vorming van geslachtscellen (meiose) worden de twee allelen van een genpaar van elkaar <strong>gescheiden</strong>. Elk gameet ontvangt slechts <strong>één allel</strong> van elk genpaar. Bij bevruchting komen ze willekeurig opnieuw samen.
+    </div>
+
+    <p><strong>Wat gebeurt er als je F1 onderling kruist?</strong></p>
+    <p>De F1 individuen (allemaal Aa) kruisen met elkaar. De allelen splitsen bij meiose &rarr; F2-generatie toont de bekende verhouding.</p>
+
+    <div class="formula">
+      <div class="f-label">F1 × F1 kruising</div>
+      Ouder 1: Aa  ×  Ouder 2: Aa
+
+      Gameten ouder 1: A of a
+      Gameten ouder 2: A of a
+
+      F2: 1 AA  :  2 Aa  :  1 aa
+    </div>
+
+    <div class="eg">
+      <div class="eg-lbl">Punnetvierkant F1 × F1</div>
+      <div class="tbl-w"><table>
+        <tr><th></th><th>A</th><th>a</th></tr>
+        <tr><td><strong>A</strong></td><td>AA</td><td>Aa</td></tr>
+        <tr><td><strong>a</strong></td><td>Aa</td><td>aa</td></tr>
+      </table></div>
+    </div>
+
+    <div class="box b-amber">
+      <div class="b-lbl">Verhouding F2-generatie</div>
+      <strong>Genotypisch:</strong> 1 AA : 2 Aa : 1 aa &nbsp;(= 1 : 2 : 1)<br>
+      <strong>Fenotypisch:</strong> 3 dominant : 1 recessief &nbsp;(= 3 : 1)<br><br>
+      Van elke 4 nakomelingen zijn er gemiddeld 3 met dominant fenotype en 1 met recessief fenotype.
+    </div>
+
+    <div class="box b-teal">
+      <div class="b-lbl">Terugkruising (testcross) &mdash; herkennen!</div>
+      Een individu met dominant fenotype maar onbekend genotype kruisen met een raszuiver recessief individu (aa):<br><br>
+      Als alle nakomelingen dominant &rarr; ouder was <span class="hl-t">AA</span><br>
+      Als 50% dominant en 50% recessief &rarr; ouder was <span class="hl-b">Aa</span>
+    </div>
+  </div>
+
+  <hr class="sep">
+
+  <!-- Derde wet §18.3 -->
+  <div class="card ic-purple">
+    <div class="card-hd">
+      <div class="c-ic"><svg-three></svg-three></div>
+      <div>
+        <div class="c-title">§18.3 &mdash; Derde wet van Mendel</div>
+        <div class="c-sub">Onafhankelijkheidswet</div>
+      </div>
+    </div>
+
+    <div class="box b-purple">
+      <div class="b-lbl">De wet (letterlijk kennen)</div>
+      Genen die op <strong>verschillende chromosomen</strong> liggen, worden bij meiose <strong>onafhankelijk</strong> van elkaar gesorteerd en doorgegeven aan de nakomelingen. De overerving van het ene gen heeft <strong>geen invloed</strong> op de overerving van het andere gen.
+    </div>
+
+    <p><strong>Wanneer geldt deze wet?</strong> Alleen als de twee genen op <em>verschillende</em> (niet-homologe) chromosomen zitten. Zijn ze op hetzelfde chromosoom &rarr; dan zijn ze <em>gekoppeld</em> (§19.1) en geldt de wet niet.</p>
+
+    <div class="formula">
+      <div class="f-label">Dihybride kruising &mdash; twee genen tegelijk</div>
+      Gen 1: kleur (B = bruin dominant, b = blauw recessief)
+      Gen 2: lengte (L = lang dominant, k = kort recessief)
+
+      Ouder 1: BBLL  ×  Ouder 2: bbkk
+      F1: allemaal BbLk  (uniform, 1e wet)
+
+      F1 × F1:
+      BbLk × BbLk
+
+      F2 fenotypisch:
+      9 B_L_ : 3 B_kk : 3 bbL_ : 1 bbkk
+      = 9:3:3:1
+    </div>
+
+    <div class="box b-amber">
+      <div class="b-lbl">De 9:3:3:1 verhouding F2 kennen!</div>
+      <strong>9</strong> : dominant-dominant<br>
+      <strong>3</strong> : dominant-recessief<br>
+      <strong>3</strong> : recessief-dominant<br>
+      <strong>1</strong> : recessief-recessief<br><br>
+      Totaal = 16 combinaties (4 gameten × 4 gameten)
+    </div>
+
+    <div class="box b-blue">
+      <div class="b-lbl">Gameten bij dihybride individu (BbLk)</div>
+      Een BbLk individu maakt 4 soorten gameten in gelijke aantallen:<br>
+      <span class="hl-t">BL</span> &nbsp;&middot;&nbsp; <span class="hl-b">Bk</span> &nbsp;&middot;&nbsp; <span class="hl-p">bL</span> &nbsp;&middot;&nbsp; <span class="hl">bk</span><br>
+      (elk 25%)
+    </div>
+
+    <div class="box b-teal">
+      <div class="b-lbl">Overzicht drie wetten</div>
+      <div class="tbl-w"><table>
+        <tr><th>Wet</th><th>Naam</th><th>Wat zegt ze?</th><th>Resultaat</th></tr>
+        <tr><td><strong>1e</strong></td><td>Uniformiteit</td><td>F1 van homozygote ouders is uniform</td><td>F1: 100% één fenotype</td></tr>
+        <tr><td><strong>2e</strong></td><td>Segregatie</td><td>Allelen scheiden bij meiose</td><td>F2: 3:1 fenotypisch</td></tr>
+        <tr><td><strong>3e</strong></td><td>Onafhankelijkheid</td><td>Genen op andere chromosomen zijn onafhankelijk</td><td>F2: 9:3:3:1 (dihybride)</td></tr>
+      </table></div>
+    </div>
+  </div>
+
+</div><!-- /mendel -->
+
+<!-- ══════════════════════════════════════
+     MUTATIES
+══════════════════════════════════════ -->
+<div id="panel-mutaties" class="panel">
+
+  <div class="ch-hdr">
+    <h2>
+      <span class="ch-ic" style="background:var(--amber-d);border:1px solid var(--amber-b)">
+        <svg-zap2 style="stroke:var(--amber)"></svg-zap2>
+      </span>
+      Mutaties (§20 &ndash; §20.5)
+    </h2>
+    <p>Alle 8 onderdelen: definitie, genoommutaties, chromosoommutaties, genmutaties, erfelijkheid en mutagene factoren.</p>
+  </div>
+
+  <!-- §20 Definitie -->
+  <div class="card ic-amber">
+    <div class="card-hd">
+      <div class="c-ic"><svg-book2></svg-book2></div>
+      <div>
+        <div class="c-title">§20 &mdash; Definitie en types</div>
+      </div>
+    </div>
+    <div class="box b-amber">
+      <div class="b-lbl">Definitie mutatie</div>
+      Een <strong>mutatie</strong> is een plotselinge, <em>erfelijke</em> verandering in het genetisch materiaal van een organisme. Ze treden op zonder vooraf bepaalde richting (willekeurig).
+    </div>
+    <div class="tbl-w"><table>
+      <tr><th>Type</th><th>Wat verandert?</th><th>Schaal</th></tr>
+      <tr><td><strong>Genoommutatie</strong></td><td>Aantal chromosomen</td><td>Grootst</td></tr>
+      <tr><td><strong>Chromosoommutatie</strong></td><td>Structuur van een chromosoom</td><td>Middel</td></tr>
+      <tr><td><strong>Genmutatie</strong></td><td>Nucleotidevolgorde van een gen</td><td>Kleinst</td></tr>
+    </table></div>
+  </div>
+
+  <hr class="sep">
+
+  <!-- §20.1 Genoommutaties -->
+  <div class="card ic-blue">
+    <div class="card-hd">
+      <div class="c-ic"><svg-layers></svg-layers></div>
+      <div>
+        <div class="c-title">§20.1 &mdash; Genoommutaties</div>
+        <div class="c-sub">Verandering in het aantal chromosomen</div>
+      </div>
+    </div>
+    <p>Het totale aantal chromosomen in de cel verandert. Er zijn twee subtypes.</p>
+
+    <hr class="sep">
+
+    <!-- 20.1.1 Polyploïdie -->
+    <div class="box b-purple">
+      <div class="b-lbl">§20.1.1 &mdash; Polyploïdie: meervoudige genomen</div>
+      <strong>Definitie:</strong> De cel bevat een <em>veelvoud</em> van het haploïde chromosoomgetal (n).<br><br>
+      <strong>Normaal (diploïd):</strong> 2n &nbsp;&middot;&nbsp; mens: 2n = 46<br>
+      <strong>Triploïd:</strong> 3n &nbsp;&middot;&nbsp; <strong>Tetraploïd:</strong> 4n &nbsp;&middot;&nbsp; enzovoort<br><br>
+      <strong>Oorzaak:</strong> de celdelingsspoel vormt niet correct tijdens meiose of mitose, waardoor chromosomen niet gescheiden worden.<br><br>
+      <strong>Veel voorkomend bij planten:</strong> tarwe (hexaploïd: 6n=42), aardappel (tetraploïd: 4n=48), banaan (triploïd: 3n=33 &rarr; steriel, geen zaad).<br><br>
+      <strong>Bij dieren zeldzaam:</strong> polyploïdie is meist letaal bij dieren omdat de geslachtsbepaling verstoord raakt.
+    </div>
+    <div class="box b-amber">
+      <div class="b-lbl">Autopolyploïdie vs Allopolyploïdie</div>
+      <strong>Autopolyploïdie:</strong> verdubbeling van het eigen genoom (één soort)<br>
+      <strong>Allopolyploïdie:</strong> kruising van twee soorten + genoomverdubbeling &rarr; nieuwe soort<br>
+      Voorbeeld: tarwe = allopolyploïdie van drie graansoorten
+    </div>
+
+    <hr class="sep">
+
+    <!-- 20.1.2 Polysomie -->
+    <div class="box b-pink">
+      <div class="b-lbl">§20.1.2 &mdash; Polysomie: toegevoegde chromosomen</div>
+      <strong>Definitie:</strong> Slechts <em>één of enkele</em> chromosomen zijn in afwijkend aantal aanwezig, terwijl de rest normaal is.<br><br>
+      <strong>Trisomie (2n+1):</strong> één extra chromosoom<br>
+      <strong>Monosomie (2n&minus;1):</strong> één chromosoom ontbreekt<br><br>
+      <strong>Oorzaak:</strong> non-disjunctie = chromosomen scheiden niet correct tijdens meiose I of II.
+    </div>
+
+    <div class="tbl-w"><table>
+      <tr><th>Aandoening</th><th>Chromosoom</th><th>Karyotype</th><th>Kenmerken</th></tr>
+      <tr><td><strong>Down-syndroom</strong></td><td>Chr. 21</td><td>47, +21 (trisomie 21)</td><td>Verstandelijke beperking, plat gezicht, verkorte vingers</td></tr>
+      <tr><td><strong>Edwards-syndroom</strong></td><td>Chr. 18</td><td>47, +18</td><td>Ernstige misvormingen, vroege sterfte</td></tr>
+      <tr><td><strong>Patau-syndroom</strong></td><td>Chr. 13</td><td>47, +13</td><td>Schisis, hartafwijkingen, vroege sterfte</td></tr>
+      <tr><td><strong>Klinefelter-s.</strong></td><td>Geslachtschr.</td><td>47, XXY</td><td>Man, onvruchtbaar, vrouwelijke kenmerken</td></tr>
+      <tr><td><strong>Turner-syndroom</strong></td><td>Geslachtschr.</td><td>45, X0 (monosomie)</td><td>Vrouw, kleine gestalte, onvruchtbaar</td></tr>
+    </table></div>
+  </div>
+
+  <hr class="sep">
+
+  <!-- §20.2 Chromosoommutaties -->
+  <div class="card ic-teal">
+    <div class="card-hd">
+      <div class="c-ic"><svg-scissors></svg-scissors></div>
+      <div>
+        <div class="c-title">§20.2 &mdash; Chromosoommutaties</div>
+        <div class="c-sub">Structurele veranderingen in een chromosoom</div>
+      </div>
+    </div>
+    <p>Het <strong>aantal</strong> chromosomen blijft gelijk, maar de <strong>structuur</strong> van één of meer chromosomen verandert.</p>
+
+    <div class="tbl-w"><table>
+      <tr><th>Type</th><th>Wat gebeurt er?</th><th>Symbool</th><th>Voorbeeld / gevolg</th></tr>
+      <tr><td><strong>Deletie</strong></td><td>Een stuk van een chromosoom <em>verdwijnt</em></td><td>—</td><td>Cri-du-chat syndroom (del. chr. 5p)</td></tr>
+      <tr><td><strong>Duplicatie</strong></td><td>Een stuk wordt <em>verdubbeld</em></td><td>++</td><td>Extra kopie van een gen aanwezig</td></tr>
+      <tr><td><strong>Inversie</strong></td><td>Een stuk draait <em>180° om</em> en hecht opnieuw aan</td><td>inv</td><td>Genen in andere volgorde, vaak geen symptomen</td></tr>
+      <tr><td><strong>Translokatie</strong></td><td>Een stuk verplaatst naar een <em>ander (niet-homoloog) chromosoom</em></td><td>t</td><td>Chronische myeloïde leukemie (Philadelphia-chromosoom)</td></tr>
+    </table></div>
+
+    <div class="box b-teal">
+      <div class="b-lbl">Ongebalanceerde vs gebalanceerde translokatie</div>
+      <strong>Gebalanceerd:</strong> stukken wisselen van plek maar er gaat niets verloren &rarr; vaak geen symptomen<br>
+      <strong>Ongebalanceerd:</strong> er gaat genetisch materiaal verloren of bij &rarr; ernstige gevolgen
+    </div>
+  </div>
+
+  <hr class="sep">
+
+  <!-- §20.3 Genmutaties -->
+  <div class="card ic-purple">
+    <div class="card-hd">
+      <div class="c-ic"><svg-code></svg-code></div>
+      <div>
+        <div class="c-title">§20.3 &mdash; Genmutaties</div>
+        <div class="c-sub">Verandering in de nucleotidevolgorde</div>
+      </div>
+    </div>
+    <p>De verandering betreft slechts <strong>één of enkele nucleotiden</strong> in het DNA. Het chromosoom zelf blijft intact.</p>
+
+    <div class="tbl-w"><table>
+      <tr><th>Type</th><th>Wat gebeurt er?</th><th>Frameshift?</th><th>Voorbeeld</th></tr>
+      <tr><td><strong>Substitutie</strong><br><small>(puntmutatie)</small></td><td>Eén nucleotide vervangen door een andere</td><td>Nee</td><td>ATG &rarr; ACG (één base anders)</td></tr>
+      <tr><td><strong>Insertie</strong></td><td>Eén of meer nucleotiden <em>worden toegevoegd</em></td><td>Ja</td><td>ATG &rarr; AATG (extra A ingevoegd)</td></tr>
+      <tr><td><strong>Deletie</strong></td><td>Eén of meer nucleotiden <em>verdwijnen</em></td><td>Ja</td><td>ATGC &rarr; ATG (C verwijderd)</td></tr>
+    </table></div>
+
+    <div class="box b-purple">
+      <div class="b-lbl">Wat is een frameshiftmutatie?</div>
+      Het DNA wordt afgelezen in triplets (codons van 3 nucleotiden). Als je er één toevoegt of verwijdert, verschuift het <strong>leesraam</strong> voor alle codons erna. Dit verandert alle aminozuren na het mutatiepunt &rarr; meestal niet-functioneel eiwit.<br><br>
+      Voorbeeld:<br>
+      Normaal: &nbsp;ATG-CAT-GAA<br>
+      + insertie (X): ATG-XCA-TGA-A &rarr; alles na de X is anders
+    </div>
+
+    <div class="tbl-w"><table>
+      <tr><th>Gevolg substitutie</th><th>Wat betekent het?</th></tr>
+      <tr><td><strong>Stille (neutrale) mutatie</strong></td><td>Codon verandert maar codeert nog steeds voor zelfde aminozuur (door degeneratie genetische code)</td></tr>
+      <tr><td><strong>Missense mutatie</strong></td><td>Codon codeert voor een <em>ander</em> aminozuur &rarr; afwijkend eiwit (bv. sikkelcelanemie)</td></tr>
+      <tr><td><strong>Nonsense mutatie</strong></td><td>Codon wordt een stopcodon &rarr; eiwit wordt te vroeg afgebroken</td></tr>
+    </table></div>
+  </div>
+
+  <hr class="sep">
+
+  <!-- §20.4 Niet alle mutaties zijn erfelijk -->
+  <div class="card ic-pink">
+    <div class="card-hd">
+      <div class="c-ic"><svg-alert></svg-alert></div>
+      <div>
+        <div class="c-title">§20.4 &mdash; Niet alle mutaties zijn erfelijk!</div>
+        <div class="c-sub">Somatisch vs kiemlijn</div>
+      </div>
+    </div>
+
+    <div class="box b-red">
+      <div class="b-lbl">Belangrijk onderscheid</div>
+      Een mutatie is alleen erfelijk als ze optreedt in een <strong>geslachtscel (gameet)</strong> of in een cel die geslachtscellen zal vormen.
+    </div>
+
+    <div class="tbl-w"><table>
+      <tr><th>Type</th><th>In welke cel?</th><th>Erfelijk?</th><th>Gevolgen</th></tr>
+      <tr><td><strong>Kiembaanmutatie</strong></td><td>Geslachtscellen (eicellen, spermacellen)</td><td><span class="hl-g">Ja</span></td><td>Wordt doorgegeven aan alle cellen van het nageslacht</td></tr>
+      <tr><td><strong>Somatische mutatie</strong></td><td>Lichaamscellen (huid, lever, long...)</td><td><span class="hl-r">Nee</span></td><td>Alleen gevolgen voor dat individu (bv. kanker)</td></tr>
+    </table></div>
+
+    <div class="box b-amber">
+      <div class="b-lbl">Voorbeeld</div>
+      Een melanoma (huidkanker) ontstaat door een somatische mutatie in een huidcel door UV-straling. Dit wordt <strong>niet</strong> doorgegeven aan kinderen. Maar een mutatie in het BRCA1-gen in geslachtscellen <strong>wel</strong> &rarr; verhoogd borstkankerrisico bij kinderen.
+    </div>
+  </div>
+
+  <hr class="sep">
+
+  <!-- §20.5 Mutagene factoren -->
+  <div class="card ic-teal">
+    <div class="card-hd">
+      <div class="c-ic"><svg-flask></svg-flask></div>
+      <div>
+        <div class="c-title">§20.5 &mdash; Oorzaken van mutaties: mutagene factoren</div>
+        <div class="c-sub">Wat veroorzaakt mutaties?</div>
+      </div>
+    </div>
+
+    <div class="box b-teal">
+      <div class="b-lbl">Definitie mutageen</div>
+      Een <strong>mutageen</strong> is elke factor die de kans op het optreden van mutaties verhoogt.
+    </div>
+
+    <div class="tbl-w"><table>
+      <tr><th>Categorie</th><th>Voorbeelden</th><th>Hoe werken ze?</th></tr>
+      <tr><td><strong>Fysische mutagenen</strong></td><td>UV-straling, röntgenstralen, gammastraling, radioactiviteit</td><td>Beschadigen DNA-structuur, breken bindingen, veroorzaken thymidine-dimeren (UV)</td></tr>
+      <tr><td><strong>Chemische mutagenen</strong></td><td>Benzeen, asbest, nitrieten (in vleeswaren), tabaksrook, aflatoxine, bepaalde oplosmiddelen</td><td>Reageren met DNA-basen, blokkeren replicatie of lezen fout codon in</td></tr>
+      <tr><td><strong>Biologische mutagenen</strong></td><td>Retrovirussen (HIV, HPV), transposons ("springende genen")</td><td>Integreren hun DNA in het genoom van de gastheer &rarr; kunnen genen onderbreken</td></tr>
+      <tr><td><strong>Spontane mutaties</strong></td><td>Fouten bij DNA-replicatie, spontane chemische reacties (deaminatie, depurinatie)</td><td>Ontstaan zonder externe oorzaak, reparatiemechanismen corrigeren de meeste</td></tr>
+    </table></div>
+
+    <div class="box b-amber">
+      <div class="b-lbl">DNA-reparatiemechanismen</div>
+      Cellen hebben ingebouwde herstelmechanismen die veel mutaties corrigeren vóór ze een probleem worden. Pas als de reparatie faalt, blijft de mutatie behouden. Dit verklaart waarom niet elke blootstelling aan een mutageen tot kanker leidt.
+    </div>
+
+    <div class="box b-blue">
+      <div class="b-lbl">Verband mutaties &mdash; kanker</div>
+      Kanker ontstaat door een opeenstapeling van <strong>somatische mutaties</strong> in genen die celgroei regelen:<br>
+      &bull; <strong>Proto-oncogenen</strong> &rarr; bij mutatie: oncogenen (te veel groei)<br>
+      &bull; <strong>Tumorsuppressorgenen</strong> &rarr; bij mutatie: remmen niet meer (bv. p53, BRCA1)
+    </div>
+  </div>
+
+</div><!-- /mutaties -->
+
+<!-- ══════════════════════════════════════
+     TESTEXAMEN
+══════════════════════════════════════ -->
+<div id="panel-test" class="panel">
+
+  <div class="ch-hdr">
+    <h2>
+      <span class="ch-ic" style="background:var(--blue-d);border:1px solid var(--blue-b)">
+        <svg-clip2 style="stroke:var(--blue)"></svg-clip2>
+      </span>
+      Testexamen &mdash; Genetica &amp; Mutaties
+    </h2>
+    <p>20 vragen over alle 11 onderdelen. Werk op papier waar nodig, tik je antwoord in of kies de juiste optie.</p>
+  </div>
+
+  <div class="prog-wrap"><div class="prog-bar" id="prog"></div></div>
+
+  <!-- Q1 -->
+  <div class="ex-card">
+    <div class="ex-hd"><span class="ex-badge">1</span><span class="ex-title">Eerste wet van Mendel</span></div>
+    <div class="ex-body">Een raszuiver rode plant (RR) wordt gekruist met een raszuiver witte plant (rr). Rood (R) is dominant. Wat is het <strong>genotype</strong> van alle F1-nakomelingen?</div>
+    <div class="mc-list">
+      <button class="mc-btn" onclick="mc(this,'q1',false)"><span class="mc-ltr">A</span>RR</button>
+      <button class="mc-btn" onclick="mc(this,'q1',true)"><span class="mc-ltr">B</span>Rr</button>
+      <button class="mc-btn" onclick="mc(this,'q1',false)"><span class="mc-ltr">C</span>rr</button>
+    </div>
+    <div class="fb" id="fb-q1"></div>
+  </div>
+
+  <!-- Q2 -->
+  <div class="ex-card">
+    <div class="ex-hd"><span class="ex-badge">2</span><span class="ex-title">Eerste wet van Mendel</span></div>
+    <div class="ex-body">Welk fenotype tonen alle F1-nakomelingen bij een kruising van RR &times; rr, als R dominant is over r?</div>
+    <div class="mc-list">
+      <button class="mc-btn" onclick="mc(this,'q2',true)"><span class="mc-ltr">A</span>Allemaal rood (dominant fenotype)</button>
+      <button class="mc-btn" onclick="mc(this,'q2',false)"><span class="mc-ltr">B</span>50% rood, 50% wit</button>
+      <button class="mc-btn" onclick="mc(this,'q2',false)"><span class="mc-ltr">C</span>Allemaal wit (recessief fenotype)</button>
+    </div>
+    <div class="fb" id="fb-q2"></div>
+  </div>
+
+  <!-- Q3 -->
+  <div class="ex-card">
+    <div class="ex-hd"><span class="ex-badge">3</span><span class="ex-title">Tweede wet van Mendel</span></div>
+    <div class="ex-body">Twee heterozygote planten (Rr) worden gekruist. Wat is de <strong>fenotypische verhouding</strong> in de F2-generatie?</div>
+    <button class="hint-btn" onclick="hint('h3')"><svg-bulb></svg-bulb> Hint</button>
+    <div class="hint-box" id="h3">Teken het Punnetvierkant Rr &times; Rr. Gameten: R en r van beide ouders.</div>
+    <div class="mc-list">
+      <button class="mc-btn" onclick="mc(this,'q3',false)"><span class="mc-ltr">A</span>1:1:1:1</button>
+      <button class="mc-btn" onclick="mc(this,'q3',false)"><span class="mc-ltr">B</span>1:2:1 (genotypisch)</button>
+      <button class="mc-btn" onclick="mc(this,'q3',true)"><span class="mc-ltr">C</span>3 rood : 1 wit (3:1)</button>
+    </div>
+    <div class="fb" id="fb-q3"></div>
+  </div>
+
+  <!-- Q4 -->
+  <div class="ex-card">
+    <div class="ex-hd"><span class="ex-badge">4</span><span class="ex-title">Tweede wet &mdash; terugkruising</span></div>
+    <div class="ex-body">Een plant met rood fenotype maar onbekend genotype wordt gekruist met een raszuiver witte plant (rr). De helft van de nakomelingen is rood, de andere helft wit. Wat is het genotype van de rode ouder?</div>
+    <div class="mc-list">
+      <button class="mc-btn" onclick="mc(this,'q4',false)"><span class="mc-ltr">A</span>RR (homozygoot dominant)</button>
+      <button class="mc-btn" onclick="mc(this,'q4',true)"><span class="mc-ltr">B</span>Rr (heterozygoot)</button>
+      <button class="mc-btn" onclick="mc(this,'q4',false)"><span class="mc-ltr">C</span>rR (zelfde als B maar andere notatie &mdash; niet correct)</button>
+    </div>
+    <div class="fb" id="fb-q4"></div>
+  </div>
+
+  <!-- Q5 fill -->
+  <div class="ex-card">
+    <div class="ex-hd"><span class="ex-badge">5</span><span class="ex-title">Tweede wet &mdash; genotypische verhouding</span></div>
+    <div class="ex-body">Bij een kruising Aa &times; Aa, hoeveel van elke 4 nakomelingen zijn gemiddeld <strong>heterozygoot</strong> (Aa)?</div>
+    <div class="fill-row">Antwoord: <input class="fi" id="f5" placeholder="…" inputmode="numeric"> van de 4</div>
+    <div class="btn-row">
+      <button class="btn btn-c" onclick="fill('f5','2','fb5')"><svg-check></svg-check> Controleer</button>
+      <button class="btn btn-r" onclick="rfill('f5','fb5')"><svg-reset></svg-reset></button>
+    </div>
+    <div class="fb" id="fb5"></div>
+  </div>
+
+  <!-- Q6 -->
+  <div class="ex-card">
+    <div class="ex-hd"><span class="ex-badge">6</span><span class="ex-title">Derde wet van Mendel</span></div>
+    <div class="ex-body">Wanneer geldt de derde wet van Mendel (onafhankelijkheidswet)?</div>
+    <div class="mc-list">
+      <button class="mc-btn" onclick="mc(this,'q6',false)"><span class="mc-ltr">A</span>Altijd, voor alle genen</button>
+      <button class="mc-btn" onclick="mc(this,'q6',true)"><span class="mc-ltr">B</span>Alleen als de twee genen op verschillende (niet-homologe) chromosomen liggen</button>
+      <button class="mc-btn" onclick="mc(this,'q6',false)"><span class="mc-ltr">C</span>Alleen bij homozygote ouders</button>
+    </div>
+    <div class="fb" id="fb-q6"></div>
+  </div>
+
+  <!-- Q7 -->
+  <div class="ex-card">
+    <div class="ex-hd"><span class="ex-badge">7</span><span class="ex-title">Derde wet &mdash; dihybride kruising</span></div>
+    <div class="ex-body">Twee dihybride individuen (AaBb &times; AaBb) worden gekruist. Genen A en B liggen op verschillende chromosomen. Wat is de fenotypische verhouding in F2?</div>
+    <button class="hint-btn" onclick="hint('h7')"><svg-bulb></svg-bulb> Hint</button>
+    <div class="hint-box" id="h7">AaBb maakt 4 gameten: AB, Ab, aB, ab (elk 25%). Maak een 4&times;4 Punnetvierkant. Tel de fenotypen.</div>
+    <div class="mc-list">
+      <button class="mc-btn" onclick="mc(this,'q7',false)"><span class="mc-ltr">A</span>3:1</button>
+      <button class="mc-btn" onclick="mc(this,'q7',false)"><span class="mc-ltr">B</span>1:2:1</button>
+      <button class="mc-btn" onclick="mc(this,'q7',true)"><span class="mc-ltr">C</span>9:3:3:1</button>
+    </div>
+    <div class="fb" id="fb-q7"></div>
+  </div>
+
+  <!-- Q8 -->
+  <div class="ex-card">
+    <div class="ex-hd"><span class="ex-badge">8</span><span class="ex-title">Types mutaties</span></div>
+    <div class="ex-body">Bij welk type mutatie verandert het <strong>aantal chromosomen</strong> in de cel?</div>
+    <div class="mc-list">
+      <button class="mc-btn" onclick="mc(this,'q8',false)"><span class="mc-ltr">A</span>Genmutatie</button>
+      <button class="mc-btn" onclick="mc(this,'q8',false)"><span class="mc-ltr">B</span>Chromosoommutatie</button>
+      <button class="mc-btn" onclick="mc(this,'q8',true)"><span class="mc-ltr">C</span>Genoommutatie</button>
+    </div>
+    <div class="fb" id="fb-q8"></div>
+  </div>
+
+  <!-- Q9 -->
+  <div class="ex-card">
+    <div class="ex-hd"><span class="ex-badge">9</span><span class="ex-title">Polyploïdie</span></div>
+    <div class="ex-body">Een tarweplant heeft 42 chromosomen (hexaploïd: 6n=42). Hoeveel chromosomen heeft één gameet van deze plant?</div>
+    <button class="hint-btn" onclick="hint('h9')"><svg-bulb></svg-bulb> Hint</button>
+    <div class="hint-box" id="h9">Een gameet is haploïd (n). Als 6n = 42, dan n = 42/6 = ?</div>
+    <div class="fill-row">n = <input class="fi" id="f9" placeholder="…" inputmode="numeric"> chromosomen</div>
+    <div class="btn-row">
+      <button class="btn btn-c" onclick="fill('f9','7','fb9')"><svg-check></svg-check> Controleer</button>
+      <button class="btn btn-r" onclick="rfill('f9','fb9')"><svg-reset></svg-reset></button>
+    </div>
+    <div class="fb" id="fb9"></div>
+  </div>
+
+  <!-- Q10 -->
+  <div class="ex-card">
+    <div class="ex-hd"><span class="ex-badge">10</span><span class="ex-title">Polysomie &mdash; Down-syndroom</span></div>
+    <div class="ex-body">Down-syndroom wordt veroorzaakt door trisomie van chromosoom 21. Hoeveel chromosomen heeft een persoon met Down-syndroom in totaal?</div>
+    <div class="mc-list">
+      <button class="mc-btn" onclick="mc(this,'q10',false)"><span class="mc-ltr">A</span>45 chromosomen</button>
+      <button class="mc-btn" onclick="mc(this,'q10',true)"><span class="mc-ltr">B</span>47 chromosomen</button>
+      <button class="mc-btn" onclick="mc(this,'q10',false)"><span class="mc-ltr">C</span>46 chromosomen</button>
+    </div>
+    <div class="fb" id="fb-q10"></div>
+  </div>
+
+  <!-- Q11 -->
+  <div class="ex-card">
+    <div class="ex-hd"><span class="ex-badge">11</span><span class="ex-title">Polysomie &mdash; syndromen</span></div>
+    <div class="ex-body">Welk syndroom heeft het karyotype 47, XXY?</div>
+    <div class="mc-list">
+      <button class="mc-btn" onclick="mc(this,'q11',false)"><span class="mc-ltr">A</span>Turner-syndroom (45, X0)</button>
+      <button class="mc-btn" onclick="mc(this,'q11',true)"><span class="mc-ltr">B</span>Klinefelter-syndroom (47, XXY)</button>
+      <button class="mc-btn" onclick="mc(this,'q11',false)"><span class="mc-ltr">C</span>Down-syndroom (47, +21)</button>
+    </div>
+    <div class="fb" id="fb-q11"></div>
+  </div>
+
+  <!-- Q12 -->
+  <div class="ex-card">
+    <div class="ex-hd"><span class="ex-badge">12</span><span class="ex-title">Chromosoommutaties</span></div>
+    <div class="ex-body">Een stuk van chromosoom 5 breekt af en hecht aan chromosoom 12. Hoe noem je dit type chromosoommutatie?</div>
+    <div class="mc-list">
+      <button class="mc-btn" onclick="mc(this,'q12',false)"><span class="mc-ltr">A</span>Deletie</button>
+      <button class="mc-btn" onclick="mc(this,'q12',false)"><span class="mc-ltr">B</span>Inversie</button>
+      <button class="mc-btn" onclick="mc(this,'q12',true)"><span class="mc-ltr">C</span>Translokatie</button>
+    </div>
+    <div class="fb" id="fb-q12"></div>
+  </div>
+
+  <!-- Q13 -->
+  <div class="ex-card">
+    <div class="ex-hd"><span class="ex-badge">13</span><span class="ex-title">Genmutaties &mdash; frameshift</span></div>
+    <div class="ex-body">Welk type genmutatie veroorzaakt een <strong>frameshiftmutatie</strong>?</div>
+    <div class="mc-list">
+      <button class="mc-btn" onclick="mc(this,'q13',false)"><span class="mc-ltr">A</span>Substitutie (puntmutatie)</button>
+      <button class="mc-btn" onclick="mc(this,'q13',true)"><span class="mc-ltr">B</span>Insertie of deletie van een nucleotide</button>
+      <button class="mc-btn" onclick="mc(this,'q13',false)"><span class="mc-ltr">C</span>Inversie van een chromosoomstuk</button>
+    </div>
+    <div class="fb" id="fb-q13"></div>
+  </div>
+
+  <!-- Q14 -->
+  <div class="ex-card">
+    <div class="ex-hd"><span class="ex-badge">14</span><span class="ex-title">Genmutaties &mdash; gevolgen substitutie</span></div>
+    <div class="ex-body">Een substitutie verandert het codon UAU (tyrosine) naar UAA (stopcodon). Hoe noem je dit type mutatie?</div>
+    <div class="mc-list">
+      <button class="mc-btn" onclick="mc(this,'q14',false)"><span class="mc-ltr">A</span>Stille mutatie</button>
+      <button class="mc-btn" onclick="mc(this,'q14',false)"><span class="mc-ltr">B</span>Missense mutatie</button>
+      <button class="mc-btn" onclick="mc(this,'q14',true)"><span class="mc-ltr">C</span>Nonsense mutatie</button>
+    </div>
+    <div class="fb" id="fb-q14"></div>
+  </div>
+
+  <!-- Q15 fill -->
+  <div class="ex-card">
+    <div class="ex-hd"><span class="ex-badge">15</span><span class="ex-title">Stille mutatie</span></div>
+    <div class="ex-body">Een substitutie verandert codon GCU naar GCC. Beide coderen voor het aminozuur alanine. Hoe noem je dit type mutatie? (Schrijf: stille, missense, of nonsense)</div>
+    <div class="fill-row">Type: <input class="fi" id="f15" placeholder="…" style="width:140px" inputmode="text"></div>
+    <div class="btn-row">
+      <button class="btn btn-c" onclick="fillText('f15',['stille','stille mutatie','neutrale mutatie','neutraal'],'fb15')"><svg-check></svg-check> Controleer</button>
+      <button class="btn btn-r" onclick="rfill('f15','fb15')"><svg-reset></svg-reset></button>
+    </div>
+    <div class="fb" id="fb15"></div>
+  </div>
+
+  <!-- Q16 -->
+  <div class="ex-card">
+    <div class="ex-hd"><span class="ex-badge">16</span><span class="ex-title">Erfelijkheid van mutaties</span></div>
+    <div class="ex-body">Een roker ontwikkelt longkanker door DNA-schade in zijn longcellen. Kunnen zijn kinderen dit via erfelijkheid krijgen?</div>
+    <div class="mc-list">
+      <button class="mc-btn" onclick="mc(this,'q16',false)"><span class="mc-ltr">A</span>Ja, want alle mutaties zijn erfelijk</button>
+      <button class="mc-btn" onclick="mc(this,'q16',true)"><span class="mc-ltr">B</span>Nee, want dit is een somatische mutatie in lichaamscellen</button>
+      <button class="mc-btn" onclick="mc(this,'q16',false)"><span class="mc-ltr">C</span>Ja, maar alleen als de longkanker vergevorderd is</button>
+    </div>
+    <div class="fb" id="fb-q16"></div>
+  </div>
+
+  <!-- Q17 -->
+  <div class="ex-card">
+    <div class="ex-hd"><span class="ex-badge">17</span><span class="ex-title">Kiembaanmutatie</span></div>
+    <div class="ex-body">Wanneer is een mutatie wél erfelijk overdraagbaar op nakomelingen?</div>
+    <div class="mc-list">
+      <button class="mc-btn" onclick="mc(this,'q17',true)"><span class="mc-ltr">A</span>Als de mutatie optreedt in een geslachtscel (gameet) of in een voorlopercell ervan</button>
+      <button class="mc-btn" onclick="mc(this,'q17',false)"><span class="mc-ltr">B</span>Als de mutatie optreedt in een levercel</button>
+      <button class="mc-btn" onclick="mc(this,'q17',false)"><span class="mc-ltr">C</span>Als de mutatie groot genoeg is (chromosoommutatie of groter)</button>
+    </div>
+    <div class="fb" id="fb-q17"></div>
+  </div>
+
+  <!-- Q18 -->
+  <div class="ex-card">
+    <div class="ex-hd"><span class="ex-badge">18</span><span class="ex-title">Mutagene factoren</span></div>
+    <div class="ex-body">Tot welke categorie van mutagene factoren behoort <strong>UV-straling</strong> van de zon?</div>
+    <div class="mc-list">
+      <button class="mc-btn" onclick="mc(this,'q18',true)"><span class="mc-ltr">A</span>Fysische mutagenen</button>
+      <button class="mc-btn" onclick="mc(this,'q18',false)"><span class="mc-ltr">B</span>Chemische mutagenen</button>
+      <button class="mc-btn" onclick="mc(this,'q18',false)"><span class="mc-ltr">C</span>Biologische mutagenen</button>
+    </div>
+    <div class="fb" id="fb-q18"></div>
+  </div>
+
+  <!-- Q19 -->
+  <div class="ex-card">
+    <div class="ex-hd"><span class="ex-badge">19</span><span class="ex-title">Mutagene factoren</span></div>
+    <div class="ex-body">Een retrovirus integreert zijn DNA in het genoom van een gastheercel en onderbreekt daarbij een gen. Tot welke categorie mutagenen hoort dit?</div>
+    <div class="mc-list">
+      <button class="mc-btn" onclick="mc(this,'q19',false)"><span class="mc-ltr">A</span>Fysische mutagenen</button>
+      <button class="mc-btn" onclick="mc(this,'q19',false)"><span class="mc-ltr">B</span>Chemische mutagenen</button>
+      <button class="mc-btn" onclick="mc(this,'q19',true)"><span class="mc-ltr">C</span>Biologische mutagenen</button>
+    </div>
+    <div class="fb" id="fb-q19"></div>
+  </div>
+
+  <!-- Q20 -->
+  <div class="ex-card">
+    <div class="ex-hd"><span class="ex-badge">20</span><span class="ex-title">Inzicht &mdash; combinatievraag</span></div>
+    <div class="ex-body">Welke combinatie van uitspraken is <strong>volledig correct</strong>?<br><br>
+      I. Polyploïdie is een genoommutatie waarbij het chromosoomgetal een veelvoud is van het haploïde getal.<br>
+      II. Een inversie is een chromosoommutatie waarbij een stuk chromosoom naar een ander chromosoom verhuist.<br>
+      III. Een nonsense mutatie creëert een vroegtijdig stopcodon en veroorzaakt een afgekorte eiwitketen.
+    </div>
+    <div class="mc-list">
+      <button class="mc-btn" onclick="mc(this,'q20',false)"><span class="mc-ltr">A</span>Alleen I en II zijn correct</button>
+      <button class="mc-btn" onclick="mc(this,'q20',true)"><span class="mc-ltr">B</span>Alleen I en III zijn correct</button>
+      <button class="mc-btn" onclick="mc(this,'q20',false)"><span class="mc-ltr">C</span>I, II en III zijn alle correct</button>
+    </div>
+    <div class="fb" id="fb-q20"></div>
+  </div>
+
+  <!-- Score -->
+  <div class="score-board" id="score-board">
+    <div style="font-size:.85rem;color:var(--dim);margin-bottom:6px">Jouw resultaat</div>
+    <div class="score-big" id="score-num">—</div>
+    <div class="score-msg" id="score-msg"></div>
+  </div>
+
+</div><!-- /test -->
+
+</div><!-- /content -->
+
+<!-- Bottom nav -->
+<div id="bot-nav">
+  <button class="bn active" onclick="nav('mendel',0)">
+    <svg-dna3></svg-dna3><span>Mendel</span>
+  </button>
+  <button class="bn" onclick="nav('mutaties',1)">
+    <svg-zap3></svg-zap3><span>Mutaties</span>
+  </button>
+  <button class="bn" onclick="nav('test',2)">
+    <svg-clip3></svg-clip3><span>Examen</span>
+  </button>
+</div>
+
+<script>
+/* ── Icons ── */
+var IC = {
+  dna:    '<path d="M2 15c6.667-6 13.333 0 20-6"/><path d="M9 22c1.798-1.998 2.518-3.995 2.807-5.993"/><path d="M15 2c-1.798 1.998-2.518 3.995-2.807 5.993"/><path d="m17 6-2.5-2.5"/><path d="m14 8-1-1"/><path d="m7 18 2.5 2.5"/><path d="m3.5 14.5.5.5"/>',
+  book:   '<path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><line x1="12" y1="2" x2="12" y2="20"/>',
+  zap:    '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>',
+  clip:   '<path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/><line x1="9" y1="12" x2="15" y2="12"/><line x1="9" y1="16" x2="15" y2="16"/>',
+  cal:    '<rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>',
+  book2:  '<path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>',
+  one:    '<line x1="12" y1="5" x2="12" y2="19"/><path d="M5 12h7"/>',
+  two:    '<path d="M5 17H3a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v5"/><polyline points="11 15 12 22 14 22 13 15"/>',
+  three:  '<polyline points="17 8 11 8 12 11 8 11 9 14 5 14 6 17 18 17 19 14 15 14 16 11 12 11"/><line x1="12" y1="8" x2="12" y2="5"/>',
+  layers: '<path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/>',
+  scissors:'<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/>',
+  code:   '<polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>',
+  alert:  '<path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>',
+  flask:  '<path d="M9 3h6l1 7H8L9 3z"/><path d="M8 10a5 5 0 1 0 8 0"/><line x1="12" y1="3" x2="12" y2="10"/>',
+  bulb:   '<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/>',
+  check:  '<polyline points="20 6 9 17 4 12"/>',
+  reset:  '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>',
+};
+
+function renderIcons() {
+  var tags = {
+    'svg-cal':'cal','svg-book':'book','svg-dna':'dna','svg-zap':'zap','svg-clip':'clip',
+    'svg-dna2':'dna','svg-one':'one','svg-two':'two','svg-three':'three',
+    'svg-layers':'layers','svg-scissors':'scissors','svg-code':'code',
+    'svg-alert':'alert','svg-flask':'flask','svg-book2':'book2',
+    'svg-clip2':'clip','svg-dna3':'dna','svg-zap2':'zap','svg-zap3':'zap','svg-clip3':'clip',
+    'svg-bulb':'bulb','svg-check':'check','svg-reset':'reset',
+  };
+  Object.keys(tags).forEach(function(tag) {
+    var key = tags[tag];
+    var paths = IC[key];
+    document.querySelectorAll(tag).forEach(function(el) {
+      var st = el.getAttribute('style') || '';
+      var strokeMatch = st.match(/stroke:\s*([^;]+)/);
+      var stroke = strokeMatch ? strokeMatch[1].trim() : 'currentColor';
+      var w = el.parentElement && el.parentElement.classList.contains('c-ic') ? '14' : '18';
+      if (el.parentElement && (el.parentElement.classList.contains('chip') || el.parentElement.classList.contains('ch-ic'))) w = '12';
+      var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+w+'" viewBox="0 0 24 24" fill="none" stroke="'+stroke+'" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+paths+'</svg>';
+      el.outerHTML = svg;
+    });
+  });
+}
+document.addEventListener('DOMContentLoaded', renderIcons);
+
+/* ── Navigation ── */
+var PANELS = ['mendel','mutaties','test'];
+function nav(id, idx) {
+  PANELS.forEach(function(p){ var el=document.getElementById('panel-'+p); if(el) el.classList.remove('active'); });
+  document.querySelectorAll('.tab').forEach(function(t){ t.classList.remove('active'); });
+  document.querySelectorAll('.bn').forEach(function(b){ b.classList.remove('active'); });
+  var panel=document.getElementById('panel-'+id); if(panel) panel.classList.add('active');
+  var tabs=document.querySelectorAll('.tab'); if(tabs&&tabs[idx]) tabs[idx].classList.add('active');
+  var bns=document.querySelectorAll('.bn'); if(bns&&bns[idx]) bns[idx].classList.add('active');
+  if(window.scrollTo) window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ── Hint ── */
+function hint(id){ var b=document.getElementById(id); if(b) b.classList.toggle('open'); }
+
+/* ── MC feedback data ── */
+var MCD = {
+  q1: ['Juist! Rr &mdash; alle F1 zijn heterozygoot. Eerste wet: uniformiteit.','Fout. RR&times;rr &rarr; gameten R en r &rarr; alle nakomelingen Rr.'],
+  q2: ['Juist! Alle F1 zijn Rr en tonen het dominante fenotype (rood). Dit is de uniformiteitswet.','Fout. Bij Rr is R dominant over r &rarr; rood fenotype. Alle F1 zien er gelijk uit (uniform).'],
+  q3: ['Juist! Rr&times;Rr geeft 1RR:2Rr:1rr genotypisch = 3 rood (R_) : 1 wit (rr) fenotypisch.','Fout. Teken het Punnetvierkant: RR(1), Rr(2), rr(1). Fenotypisch: 3 dominant : 1 recessief.'],
+  q4: ['Juist! Als terugkruising (Rr &times; rr) 50/50 geeft, is de ouder heterozygoot (Rr).','Fout. RR&times;rr geeft 100% Rr (allemaal rood). Rr&times;rr geeft 50% Rr en 50% rr. Dus ouder is Rr.'],
+  q6: ['Juist! De derde wet geldt alleen als genen op verschillende chromosomen liggen. Op hetzelfde chromosoom zijn ze gekoppeld.','Fout. Op hetzelfde chromosoom zijn genen gekoppeld en geldt de derde wet niet.'],
+  q7: ['Juist! Derde wet: 9:3:3:1 bij dihybride kruising als genen onafhankelijk zijn.','Fout. Bij twee onafhankelijke genen: 9(A_B_):3(A_bb):3(aaB_):1(aabb). Dit is de 9:3:3:1 verhouding.'],
+  q8: ['Juist! Genoommutaties betreffen het totale aantal chromosomen (polyploïdie, polysomie).','Fout. Genmutaties = nucleotidevolgorde. Chromosoommutaties = structuur. Genoommutaties = aantal chromosomen.'],
+  q10:['Juist! Normaal 46, trisomie 21 voegt er 1 bij &rarr; 47 chromosomen.','Fout. Normaal: 46. Trisomie 21: +1 extra chromosoom 21 &rarr; 47 totaal.'],
+  q11:['Juist! Klinefelter = 47, XXY. Mannen met extra X-chromosoom, onvruchtbaar.','Fout. Turner = 45, X0. Klinefelter = 47, XXY. Down = trisomie 21.'],
+  q12:['Juist! Translokatie = een chromosoomstuk verplaatst naar een niet-homoloog chromosoom.','Fout. Deletie = verdwijnt. Inversie = draait om. Translokatie = verhuist naar ander chromosoom.'],
+  q13:['Juist! Insertie/deletie verschuift het leesraam &rarr; alle codons erna veranderen (frameshift). Substitutie vervangt slechts 1 base.','Fout. Substitutie vervangt 1 nucleotide maar het leesraam blijft intact. Insertie of deletie verschuift het frame.'],
+  q14:['Juist! Nonsense mutatie: codon verandert in een stopcodon &rarr; eiwit wordt te vroeg afgebroken.','Fout. Stille mutatie = zelfde aminozuur. Missense = ander aminozuur. Nonsense = stopcodon &rarr; kort eiwit.'],
+  q16:['Juist! Longkankercellen zijn somatische cellen. Somatische mutaties worden niet doorgegeven aan geslachtscellen.','Fout. Somatische mutaties = in lichaamscellen = niet erfelijk. Alleen kiembaanmutaties zijn erfelijk.'],
+  q17:['Juist! Kiembaanmutaties in geslachtscellen of voorlopercellen worden doorgegeven aan de nakomelingen.','Fout. Levercellen zijn somatische cellen. De grootte van de mutatie bepaalt niet de erfelijkheid, de celsoort wel.'],
+  q18:['Juist! UV-straling is een fysisch mutageen. Het beschadigt DNA door thymidine-dimeren te vormen.','Fout. UV-straling = fysisch mutageen (straling). Chemisch = stoffen. Biologisch = virussen.'],
+  q19:['Juist! Retrovirussen zijn biologische mutagenen die hun DNA integreren in het gastheergenoom.','Fout. Virussen die hun DNA integreren in het gastheergenoom zijn biologische mutagenen.'],
+  q20:['Juist! I correct (polyploïdie = def. genoommutatie). II fout (dat is translokatie, niet inversie). III correct (nonsense = stopcodon = afgekorte keten).','Fout. Herbekijk stelling II: een inversie draait een stuk chromosoom om. Een stuk dat naar een ander chromosoom verhuist = translokatie.'],
+};
+
+var score = 0, answered = 0, total = 20;
+
+function mc(btn, qid, correct) {
+  var card = btn.closest('.ex-card');
+  card.querySelectorAll('.mc-btn').forEach(function(b) {
+    b.disabled = true;
+    if (!correct && b!==btn && b.getAttribute('onclick') && b.getAttribute('onclick').indexOf(',true)') > -1)
+      b.classList.add('ans-rv');
+  });
+  btn.classList.add(correct ? 'ans-c' : 'ans-w');
+  var fb = card.querySelector('.fb');
+  if (fb && MCD[qid]) {
+    fb.innerHTML = (correct?'&#10003; ':'&#10007; ') + MCD[qid][correct?0:1];
+    fb.className = 'fb open ' + (correct?'ok':'err');
+  }
+  if (correct) score++;
+  answered++;
+  updateProgress();
+}
+
+function n(s){ return String(s).trim().toLowerCase().replace(',','.'); }
+
+var FillMsg = {
+  f5: ['\u2713 Juist! Punnetvierkant Aa\u00d7Aa: AA(1), Aa(2), aa(1). Twee van de vier zijn heterozygoot.','\u2717 Fout. Punnetvierkant: RR, Rr, Rr, rr \u2192 2 van de 4 zijn Rr (heterozygoot).'],
+  f9: ['\u2713 Juist! n = 6n/6 = 42/6 = 7 chromosomen per gameet.','\u2717 Fout. Gameten zijn haploid (n). Als 6n = 42, dan n = 7.'],
+};
+
+function fill(iid, correct, fbid, alt) {
+  var inp=document.getElementById(iid), fb=document.getElementById(fbid);
+  if(!inp||!fb) return;
+  var ok = n(inp.value)===n(correct)||(alt&&n(inp.value)===n(alt));
+  inp.classList.remove('ok','bad'); inp.classList.add(ok?'ok':'bad');
+  var msgs = FillMsg[iid];
+  if(msgs){ fb.textContent=msgs[ok?0:1]; }
+  else { fb.textContent=ok?'\u2713 Correct!':'\u2717 Fout. Correct antwoord: '+correct; }
+  fb.className='fb open '+(ok?'ok':'err');
+  if(ok) score++; answered++; updateProgress();
+}
+
+function fillText(iid, alts, fbid) {
+  var inp=document.getElementById(iid), fb=document.getElementById(fbid);
+  if(!inp||!fb) return;
+  var val = inp.value.trim().toLowerCase();
+  var ok = alts.some(function(a){ return val===a; });
+  inp.classList.remove('ok','bad'); inp.classList.add(ok?'ok':'bad');
+  fb.textContent = ok
+    ? '\u2713 Juist! Beide codons coderen voor hetzelfde aminozuur \u2192 stille (neutrale) mutatie.'
+    : '\u2717 Fout. Zelfde aminozuur = stille of neutrale mutatie. De DNA-code is gedegenereerd.';
+  fb.className='fb open '+(ok?'ok':'err');
+  if(ok) score++; answered++; updateProgress();
+}
+
+function rfill(iid, fbid) {
+  var inp=document.getElementById(iid), fb=document.getElementById(fbid);
+  if(inp){inp.value='';inp.classList.remove('ok','bad');}
+  if(fb){fb.className='fb';fb.textContent='';}
+}
+
+function updateProgress() {
+  var pct = (answered/total*100).toFixed(0);
+  var bar = document.getElementById('prog');
+  if(bar) bar.style.width = pct+'%';
+  if(answered===total) {
+    var board=document.getElementById('score-board');
+    if(board){ board.classList.add('open');
+      document.getElementById('score-num').textContent=score+'/'+total;
+      var msgs=[
+        'Bestudeer de theorie nog eens grondig.',
+        'Je hebt een basis, maar herhaal de zwakke punten.',
+        'Goed bezig! Herhaal de fout beantwoorde vragen.',
+        'Uitstekend! Je bent klaar voor het examen.'
+      ];
+      document.getElementById('score-msg').textContent=msgs[score<=8?0:score<=13?1:score<=17?2:3];
+      board.scrollIntoView({behavior:'smooth',block:'center'});
+    }
+  }
+}
+</script>
+</body>
+</html>
